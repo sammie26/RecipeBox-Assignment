@@ -1,0 +1,52 @@
+@model RecipeBoxApp.Models.Recipe
+
+@{
+    ViewData["Title"] = Model?.Title ?? "Recipe Not Found";
+}
+
+<div class="container mt-4">
+    @if (Model == null)
+    {
+        <div class="alert alert-warning text-center py-4">
+            <h3>Recipe not found</h3>
+            <p>The requested recipe could not be located.</p>
+            <a asp-action="Index" class="btn btn-secondary">Back to Recipes</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h4 mb-0">@Model.Title</h1>
+            </div>
+
+            <div class="card-body">
+                <hr />
+
+                <h5 class="mt-4 mb-3">Ingredients</h5>
+
+                @if (string.IsNullOrWhiteSpace(Model.Ingredients))
+                {
+                    <p class="text-muted fst-italic">No ingredients provided.</p>
+                }
+                else
+                {
+                    <div class="bg-light p-3 rounded border">
+                        @foreach (var line in Model.Ingredients.Split(
+                            new[] { '\n', ';' }, 
+                            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                        {
+                            <div class="mb-2">• @line</div>
+                        }
+                    </div>
+                }
+
+                <div class="mt-5">
+                    <a asp-action="Index" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

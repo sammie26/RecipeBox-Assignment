@@ -1,0 +1,29 @@
+# .NET Core / .NET 5+ / .NET 6+ / .NET 7+ / .NET 8+
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+*.sln.iml
+*.cache
+*.vs/
+*.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Database files (if you add one later)
+*.db
+*.sqlite
+*.sqlite3
+
+# User secrets
+secrets.json

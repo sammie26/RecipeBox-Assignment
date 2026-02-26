@@ -1,0 +1,40 @@
+@model RecipeBoxApp.Models.Recipe
+
+@{
+    ViewData["Title"] = "Add New Recipe";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Add New Recipe</h1>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Spicy Chicken Tacos" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Ingredients" class="form-label"></label>
+            <textarea asp-for="Ingredients" class="form-control" rows="5" 
+                      placeholder="List ingredients (one per line or comma-separated)"></textarea>
+            <span asp-validation-for="Ingredients" class="text-danger"></span>
+        </div>
+
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success me-2">
+                <i class="bi bi-save"></i> Save Recipe
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

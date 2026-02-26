@@ -1,0 +1,46 @@
+@model RecipeBoxApp.Models.Category
+
+@{
+    ViewData["Title"] = Model != null ? $"Category: {Model.Name}" : "Category Not Found";
+}
+
+<div class="container mt-4">
+    @if (Model == null)
+    {
+        <div class="alert alert-warning">
+            <h2>Category not found</h2>
+            <p>The requested category could not be found.</p>
+            <a asp-action="Index" class="btn btn-secondary">Back to Categories</a>
+        </div>
+    }
+    else
+    {
+        <h1 class="mb-3">Category: @Model.Name</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">ID</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+                    
+                    <dt class="col-sm-3">Name</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+                    
+                    
+                </dl>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            
+        </div>
+
+        
+    }
+</div>
+
+@section Scripts {
+   @* // optional for now *@
+}
